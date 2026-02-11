@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>JetGo Pro</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+<h1>JetGo Pro 🚚</h1>
+
+<input id="from" placeholder="Қай жерден">
+<input id="to" placeholder="Қай жерге">
+<input id="weight" type="number" placeholder="Салмақ (кг)">
+
+<button onclick="createOrder()">Тапсырыс беру</button>
+</div>
+
+<script>
+function createOrder() {
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  const weight = document.getElementById("weight").value;
+
+  if(!from || !to || !weight) {
+    alert("Барлық жолды толтырыңыз");
+    return;
+  }
+
+  const price = weight * 1200;
+
+  localStorage.setItem("order", JSON.stringify({
+    id: Date.now(),
+    from,
+    to,
+    weight,
+    price
+  }));
+
+  window.location.href = "payment.html";
+}
+</script>
+
+</body>
+</html>
