@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Төлем</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+<div class="container">
+<h2>Төлем жасау</h2>
+
+<div id="info" class="card"></div>
+
+<button onclick="pay('Kaspi')">Kaspi</button>
+<button onclick="pay('Halyk')">Halyk</button>
+
+<div id="receipt" class="card"></div>
+<h3 id="status"></h3>
+<h3 id="timer"></h3>
+
+<div id="courier" class="card"></div>
+<div id="map"></div>
+
+<button onclick="downloadPDF()">PDF чек жүктеу</button>
+</div>
+
+<script src="couriers.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
